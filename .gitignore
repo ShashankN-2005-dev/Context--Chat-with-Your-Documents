@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+
+# local data (your documents, embeddings and chats stay on your machine)
+data/uploads/*
+!data/uploads/.gitkeep
+data/*.sqlite3
+data/*.sqlite3-journal
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

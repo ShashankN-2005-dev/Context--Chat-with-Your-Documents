@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context — AI Document Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">C</div><span>context<span class="brand-dot">.</span></span></div>
+
+      <nav class="steps" aria-label="Steps">
+        <button class="step active" id="nav-upload" data-view="upload"><b>1</b><span>Upload documents</span></button>
+        <button class="step" id="nav-ask" data-view="ask" disabled><b>2</b><span>Ask a question</span></button>
+      </nav>
+
+      <div class="side-section">
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" id="tab-library" role="tab" data-tab="library">Library <span id="doc-count">0</span></button>
+          <button class="side-tab" id="tab-chats" role="tab" data-tab="chats">Chats <span id="chat-count">0</span></button>
+        </div>
+        <div id="panel-library" class="side-panel">
+          <div id="document-list" class="document-list"><div class="empty-library">Uploaded documents appear here.</div></div>
+        </div>
+        <div id="panel-chats" class="side-panel hidden">
+          <button class="new-chat" id="new-chat-side">＋ New chat</button>
+          <div id="chat-list" class="document-list"><div class="empty-library">Your saved chats appear here.</div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-icon">✦</div><div><strong>Answers from your files.</strong><p>Every answer points back to the passage it came from.</p></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="page-title">Upload documents</h1><div class="sub" id="page-sub">Add the files you want to ask about.</div></div>
+        <button class="ghost-btn hidden" id="open-upload">＋ Add documents</button>
+      </header>
+
+      <!-- STEP 1: UPLOAD ONLY -->
+      <section class="view view-upload" id="view-upload">
+        <div class="upload-grid">
+          <div class="hero">
+            <div class="sparkle">✳</div>
+            <h2>Start with <br><span class="shimmer">your documents.</span></h2>
+            <p>Add PDF, Word, text or image files, including scans. When they finish processing, you'll go straight to asking questions.</p>
+            <ul class="hero-points">
+              <li>PDF, DOCX, TXT, PNG and JPG</li>
+              <li>Scanned pages are read automatically</li>
+              <li>Up to 15 MB each</li>
+              <li>Answers cite the exact passage</li>
+            </ul>
+          </div>
+
+          <div class="upload-card">
+            <label class="drop-zone" id="drop-zone">
+              <input type="file" id="file-input" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple hidden />
+              <span class="upload-symbol">↑</span>
+              <strong>Drop files here or <u>browse</u></strong>
+              <small>PDF, DOCX, TXT, PNG, JPG · up to 15 MB per file</small>
+            </label>
+            <div id="upload-queue" class="upload-queue"></div>
+            <div id="upload-status" class="upload-status" role="status"></div>
+            <div class="upload-actions">
+              <button class="text-btn hidden" id="skip-to-ask">Go to questions</button>
+              <button class="primary-btn" id="process-files" disabled>Process documents</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: ASK A QUESTION -->
+      <section class="view view-ask hidden" id="view-ask">
+        <div class="ask-bar">
+          <div class="doc-chip"><span class="live-dot"></span><span id="ask-doc-summary">0 documents ready</span></div>
+          <button id="clear-chat" class="text-btn hidden">＋ New chat</button>
+        </div>
+
+        <div class="thread" id="thread">
+          <div class="ask-empty" id="ask-empty">
+            <div class="sparkle">✳</div>
+            <h2>What would you like to know?</h2>
+            <p>Ask anything about your documents. Answers come with the passages they're based on.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-question="Summarize the key points in my documents.">✧ Summarize my documents</button>
+              <button class="suggestion" data-question="What are the most important concepts covered?">⌕ Find key concepts</button>
+              <button class="suggestion" data-question="What are the main conclusions?">↗ Identify main conclusions</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="question-input" rows="1" placeholder="Ask a question about your documents…" aria-label="Ask a question" autocomplete="off" spellcheck="true"></textarea>
+            <div class="composer-bottom">
+              <span class="hint"><span class="kbd">Enter</span> to send · <span class="kbd">Shift + Enter</span> for a new line</span>
+              <button id="send-btn" class="send-btn" aria-label="Send question" disabled>↑</button>
+            </div>
+          </div>
+          <div class="disclaimer">AI can make mistakes. Check important details against your original documents.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
