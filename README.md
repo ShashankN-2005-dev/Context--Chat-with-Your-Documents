@@ -1,4 +1,4 @@
-﻿# Context â€” Chat with Your Documents
+﻿# Context - Chat with Your Documents
 
 A document Q&A app: upload PDFs, Word files, text files or scanned images, then ask questions and get answers grounded in your own documents.
 
@@ -25,8 +25,8 @@ A document Q&A app: upload PDFs, Word files, text files or scanned images, then 
 ## How it works
 
 ```
-Upload â†’ extract text (OCR if scanned) â†’ split into chunks â†’ embed â†’ SQLite
-Question â†’ embed â†’ cosine similarity â†’ top-K chunks â†’ LLM â†’ streamed answer
+Upload  extract text (OCR if scanned)  split into chunks  embed  SQLite
+Question  embed  cosine similarity  top-K chunks  LLM  streamed answer
 ```
 
 **Stack:** FastAPI, SQLite, NumPy, RapidOCR, Cohere (embeddings and chat), vanilla JavaScript frontend.
@@ -36,7 +36,7 @@ Question â†’ embed â†’ cosine similarity â†’ top-K chunks â†�
 You need Python 3.10+ and a [Cohere](https://cohere.com) API key.
 
 ```bash
-git clone https://github.com/<your-username>/document_assistant.git
+git clone https://github.com/<ShashankN-2005-dev>/document_assistant.git
 cd Context--Chat-with-Your-Documents
 
 python -m venv .venv
